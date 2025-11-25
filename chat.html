@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Chatbot RASA</title>
+  </head>
+
+  <body>
+    <script>
+      !(function () {
+        let e = document.createElement("script");
+        e.src =
+          "https://cdn.jsdelivr.net/npm/rasa-webchat/lib/index.js";
+        e.async = true;
+        e.onload = () => {
+          window.WebChat.default(
+            {
+              initPayload: "/start",
+              socketUrl: "http://localhost:5005",
+              socketPath: "/socket.io/",
+              title: "Mi Agente Saludable",
+              subtitle: "Hábitos saludables",
+            },
+            null
+          );
+        };
+        document.head.appendChild(e);
+      })();
+    </script>
+  </body>
+</html>

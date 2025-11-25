@@ -1,0 +1,52 @@
+[
+  {
+    "tag_name": "entity",
+    "ids_to_tags": {
+      "1": "B-alergia",
+      "2": "I-alergia",
+      "3": "L-alergia",
+      "4": "U-alergia",
+      "5": "B-alimento",
+      "6": "I-alimento",
+      "7": "L-alimento",
+      "8": "U-alimento",
+      "9": "B-edad",
+      "10": "I-edad",
+      "11": "L-edad",
+      "12": "U-edad",
+      "13": "B-ejercicio",
+      "14": "I-ejercicio",
+      "15": "L-ejercicio",
+      "16": "U-ejercicio",
+      "17": "B-preferencia",
+      "18": "I-preferencia",
+      "19": "L-preferencia",
+      "20": "U-preferencia",
+      "0": "O"
+    },
+    "tags_to_ids": {
+      "B-alergia": 1,
+      "I-alergia": 2,
+      "L-alergia": 3,
+      "U-alergia": 4,
+      "B-alimento": 5,
+      "I-alimento": 6,
+      "L-alimento": 7,
+      "U-alimento": 8,
+      "B-edad": 9,
+      "I-edad": 10,
+      "L-edad": 11,
+      "U-edad": 12,
+      "B-ejercicio": 13,
+      "I-ejercicio": 14,
+      "L-ejercicio": 15,
+      "U-ejercicio": 16,
+      "B-preferencia": 17,
+      "I-preferencia": 18,
+      "L-preferencia": 19,
+      "U-preferencia": 20,
+      "O": 0
+    },
+    "num_tags": 21
+  }
+]

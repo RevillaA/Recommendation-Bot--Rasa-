@@ -1,0 +1,147 @@
+version: "3.1"
+
+nlu:
+# Saludos
+- intent: saludar
+  examples: |
+    - hola
+    - buenos días
+    - buenas tardes
+    - qué tal
+    - hey
+    - hola bot
+    - saludos
+
+# Despedidas
+- intent: despedir
+  examples: |
+    - adiós
+    - chao
+    - nos vemos
+    - hasta luego
+    - bye
+    - me voy
+    - hasta pronto
+
+# Afirmaciones
+- intent: afirmar
+  examples: |
+    - sí
+    - si
+    - claro
+    - por supuesto
+    - ok
+    - vale
+    - está bien
+    - correcto
+
+# Negaciones
+- intent: negar
+  examples: |
+    - no
+    - nop
+    - para nada
+    - ninguno
+    - ninguna
+    - no tengo
+
+# Registrar comidas
+- intent: registrar_comida
+  examples: |
+    - hoy comí [arroz con pollo](alimento)
+    - comí [ensalada](alimento)
+    - desayuné [cereal con leche](alimento)
+    - almorcé [pasta](alimento)
+    - cené [pescado](alimento)
+    - me comí una [manzana](alimento)
+    - comí [frutas](alimento)
+    - hoy he comido [verduras](alimento)
+    - me comí [brócoli](alimento)
+    - comí [zanahoria](alimento)
+    - desayuné [huevos](alimento)
+    - comí [pollo a la plancha](alimento)
+    - almorcé [lentejas](alimento)
+    - comí [plátano](alimento)
+    - me comí una [naranja](alimento)
+
+# Registrar ejercicio
+- intent: registrar_ejercicio
+  examples: |
+    - hice [30 minutos de caminata](ejercicio)
+    - corrí [20 minutos](ejercicio)
+    - hice [ejercicio](ejercicio)
+    - jugué [fútbol](ejercicio)
+    - jugué [baloncesto](ejercicio)
+    - hice [yoga](ejercicio)
+    - nadé [media hora](ejercicio)
+    - monté [bicicleta](ejercicio)
+    - bailé [una hora](ejercicio)
+    - hice [abdominales](ejercicio)
+    - salí a [correr](ejercicio)
+    - entrené [en el gimnasio](ejercicio)
+
+# Pedir recomendación de comida
+- intent: pedir_recomendacion_comida
+  examples: |
+    - qué puedo comer
+    - recomiéndame una comida
+    - qué como hoy
+    - dame ideas de comida
+    - qué debería comer
+    - sugiéreme algo para comer
+    - qué es saludable para comer
+    - quiero comer sano
+
+# Pedir recomendación de ejercicio
+- intent: pedir_recomendacion_ejercicio
+  examples: |
+    - qué ejercicio puedo hacer
+    - recomiéndame un ejercicio
+    - qué actividad física hago
+    - dame ideas de ejercicio
+    - cómo puedo hacer ejercicio
+    - quiero hacer deporte
+    - necesito moverme
+    - qué deporte hago
+
+# Consultar progreso
+- intent: consultar_progreso
+  examples: |
+    - cómo voy
+    - muéstrame mi progreso
+    - qué tal lo estoy haciendo
+    - cómo van mis hábitos
+    - dame un resumen
+    - cuál es mi estado
+
+# Informar edad
+- intent: informar_edad
+  examples: |
+    - tengo [12](edad) años
+    - [13](edad) años
+    - mi edad es [14](edad)
+    - tengo [15](edad)
+    - [10](edad) años
+    - [11](edad)
+
+# Informar alergias
+- intent: informar_alergias
+  examples: |
+    - soy alérgico a las [nueces](alergia)
+    - alergia a la [lactosa](alergia)
+    - no puedo comer [gluten](alergia)
+    - tengo alergia a [mariscos](alergia)
+    - alérgico al [huevo](alergia)
+    - ninguna alergia
+    - no tengo alergias
+
+# Informar preferencias
+- intent: informar_preferencias
+  examples: |
+    - no me gusta el [pescado](preferencia)
+    - prefiero evitar las [verduras verdes](preferencia)
+    - no como [carne roja](preferencia)
+    - no me gustan las [espinacas](preferencia)
+    - ninguna preferencia
+    - como de todo
+    - no tengo preferencias

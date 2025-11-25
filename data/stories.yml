@@ -1,0 +1,70 @@
+version: "3.1"
+
+stories:
+# Historia: Flujo completo de onboarding (primera vez)
+- story: Configuración inicial del usuario
+  steps:
+    - intent: saludar
+    - action: utter_saludar
+    - action: formulario_inicial
+    - active_loop: formulario_inicial
+    - slot_was_set:
+      - requested_slot: edad
+    - intent: informar_edad
+    - action: formulario_inicial
+    - slot_was_set:
+      - edad: "12"
+    - slot_was_set:
+      - requested_slot: alergias
+    - intent: informar_alergias
+    - action: formulario_inicial
+    - slot_was_set:
+      - alergias: ["ninguna"]
+    - slot_was_set:
+      - requested_slot: preferencias_alimenticias
+    - intent: informar_preferencias
+    - action: formulario_inicial
+    - slot_was_set:
+      - preferencias_alimenticias: ["ninguna"]
+    - active_loop: null
+    - action: utter_configuracion_completa
+
+# Historia: Usuario ya configurado saluda
+- story: Saludo de usuario configurado
+  steps:
+    - slot_was_set:
+      - usuario_configurado: true
+    - intent: saludar
+    - action: utter_saludar
+
+# Historia: Usuario registra comida
+- story: Registrar comida simple
+  steps:
+    - intent: registrar_comida
+    - action: action_procesar_comida
+    - action: utter_comida_registrada
+
+# Historia: Usuario registra ejercicio
+- story: Registrar ejercicio simple
+  steps:
+    - intent: registrar_ejercicio
+    - action: action_procesar_ejercicio
+    - action: utter_ejercicio_registrado
+
+# Historia: Usuario consulta progreso
+- story: Consultar estado de hábitos
+  steps:
+    - intent: consultar_progreso
+    - action: action_mostrar_progreso
+
+# Historia: Usuario pide recomendación de comida
+- story: Solicitar ideas de comida
+  steps:
+    - intent: pedir_recomendacion_comida
+    - action: action_recomendar_comida
+
+# Historia: Usuario pide recomendación de ejercicio
+- story: Solicitar ideas de ejercicio
+  steps:
+    - intent: pedir_recomendacion_ejercicio
+    - action: action_recomendar_ejercicio

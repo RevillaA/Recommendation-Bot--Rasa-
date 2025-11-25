@@ -1,0 +1,10 @@
+# Configuración de endpoints para el servidor de acciones y otros servicios
+
+# Servidor de acciones personalizadas
+action_endpoint:
+  url: "http://localhost:5055/webhook"
+
+# Tracker store (almacenamiento de conversaciones)
+# Para desarrollo simple, usar InMemoryTrackerStore (por defecto)
+# tracker_store:
+#   type: InMemoryTrackerStore

@@ -1,0 +1,154 @@
+version: "3.1"
+
+# Intenciones que el bot puede reconocer
+intents:
+  - saludar
+  - despedir
+  - afirmar
+  - negar
+  - registrar_comida
+  - registrar_ejercicio
+  - pedir_recomendacion_comida
+  - pedir_recomendacion_ejercicio
+  - consultar_progreso
+  - informar_edad
+  - informar_alergias
+  - informar_preferencias
+
+# Entidades que el bot puede extraer
+entities:
+  - alimento
+  - ejercicio
+  - edad
+  - alergia
+  - preferencia
+  - numero
+
+# Slots para almacenar información del usuario
+slots:
+  edad:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: edad
+  
+  alergias:
+    type: list
+    mappings:
+      - type: from_entity
+        entity: alergia
+  
+  preferencias_alimenticias:
+    type: list
+    mappings:
+      - type: from_entity
+        entity: preferencia
+  
+  ultima_comida:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: alimento
+  
+  ultimo_ejercicio:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: ejercicio
+  
+  dias_sin_ejercicio:
+    type: float
+    initial_value: 0
+    mappings:
+      - type: custom
+  
+  frutas_consumidas_hoy:
+    type: float
+    initial_value: 0
+    mappings:
+      - type: custom
+  
+  vegetales_consumidos_hoy:
+    type: float
+    initial_value: 0
+    mappings:
+      - type: custom
+  
+  minutos_ejercicio_hoy:
+    type: float
+    initial_value: 0
+    mappings:
+      - type: custom
+  
+  usuario_configurado:
+    type: bool
+    initial_value: false
+    mappings:
+      - type: custom
+  
+  requested_slot:
+    type: text
+    mappings:
+      - type: custom
+
+# Respuestas del bot
+responses:
+  utter_saludar:
+    - text: "¡Hola! Soy tu asistente de hábitos saludables. Estoy aquí para ayudarte a comer mejor y mantenerte activo. ¿Cómo te llamas?"
+  
+  utter_despedir:
+    - text: "¡Hasta pronto! Recuerda: pequeños pasos, grandes cambios. ¡Nos vemos!"
+  
+  utter_preguntar_edad:
+    - text: "¿Cuántos años tienes? Esto me ayudará a darte mejores recomendaciones."
+  
+  utter_preguntar_alergias:
+    - text: "¿Tienes alguna alergia alimentaria? (Por ejemplo: nueces, lactosa, gluten). Si no tienes, escribe 'ninguna'."
+  
+  utter_preguntar_preferencias:
+    - text: "¿Hay alimentos que no te gusten o prefieras evitar? (Por ejemplo: pescado, verduras verdes). Si no hay ninguno, escribe 'ninguno'."
+  
+  utter_configuracion_completa:
+    - text: "¡Perfecto! Ya te conozco mejor. Ahora puedo ayudarte con recomendaciones personalizadas. \n\nPuedes decirme:\n- 'Hoy comí...' para registrar comidas\n- 'Hice ejercicio...' para registrar actividad\n- 'Recomiéndame una comida' o 'Qué ejercicio puedo hacer'"
+  
+  utter_motivar_general:
+    - text: "¡Eres increíble! Cada hábito saludable cuenta."
+    - text: "¡Muy bien! Estás en el camino correcto. "
+    - text: "¡Sigue así! Tu cuerpo te lo agradecerá. "
+  
+  utter_comida_registrada:
+    - text: "¡Genial! He registrado tu comida. "
+  
+  utter_ejercicio_registrado:
+    - text: "¡Excelente! Actividad física registrada. "
+  
+  utter_necesito_mas_info:
+    - text: "¿Podrías darme más detalles? Por ejemplo, qué alimento comiste o qué ejercicio hiciste."
+  
+  utter_no_entiendo:
+    - text: "No estoy seguro de entender. ¿Podrías decirlo de otra forma?"
+
+# Acciones personalizadas
+actions:
+  - action_procesar_comida
+  - action_procesar_ejercicio
+  - action_recomendar_comida
+  - action_recomendar_ejercicio
+  - action_verificar_actividad_diaria
+  - action_verificar_consumo_frutas
+  - action_mostrar_progreso
+  - action_reiniciar_contadores_diarios
+  - validate_formulario_inicial
+
+# Formularios para recolectar datos
+forms:
+  formulario_inicial:
+    required_slots:
+      - edad
+      - alergias
+      - preferencias_alimenticias
+
+# Configuración de sesión
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,69 @@
+version: "3.1"
+
+rules:
+# Regla: Despedirse siempre
+- rule: Despedirse del usuario
+  steps:
+    - intent: despedir
+    - action: utter_despedir
+
+# Regla: Activar formulario inicial si el usuario no está configurado
+- rule: Iniciar formulario de configuración
+  condition:
+    - slot_was_set:
+      - usuario_configurado: false
+  steps:
+    - intent: saludar
+    - action: utter_saludar
+    - action: formulario_inicial
+    - active_loop: formulario_inicial
+
+# Regla: Completar formulario inicial
+- rule: Completar configuración inicial
+  condition:
+    - active_loop: formulario_inicial
+  steps:
+    - action: formulario_inicial
+    - active_loop: null
+    - action: utter_configuracion_completa
+
+# Regla: Saludar cuando el usuario ya está configurado
+- rule: Saludar al usuario configurado
+  condition:
+    - slot_was_set:
+      - usuario_configurado: true
+  steps:
+    - intent: saludar
+    - action: utter_saludar
+
+# Regla: Procesar cuando el usuario registra comida
+- rule: Registrar comida del usuario
+  steps:
+    - intent: registrar_comida
+    - action: action_procesar_comida
+    - action: utter_comida_registrada
+
+# Regla: Procesar cuando el usuario registra ejercicio
+- rule: Registrar ejercicio del usuario
+  steps:
+    - intent: registrar_ejercicio
+    - action: action_procesar_ejercicio
+    - action: utter_ejercicio_registrado
+
+# Regla: Dar recomendación de comida cuando se solicita
+- rule: Recomendar comida saludable
+  steps:
+    - intent: pedir_recomendacion_comida
+    - action: action_recomendar_comida
+
+# Regla: Dar recomendación de ejercicio cuando se solicita
+- rule: Recomendar ejercicio
+  steps:
+    - intent: pedir_recomendacion_ejercicio
+    - action: action_recomendar_ejercicio
+
+# Regla: Mostrar progreso cuando se consulta
+- rule: Mostrar progreso del usuario
+  steps:
+    - intent: consultar_progreso
+    - action: action_mostrar_progreso

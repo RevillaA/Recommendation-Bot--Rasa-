@@ -1,0 +1,42 @@
+{
+  "lookup": {
+    "rules": {
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"slots\": {\"usuario_configurado\": [1.0, 1.0]}, \"user\": {\"intent\": \"saludar\"}}]": "utter_saludar",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"slots\": {\"usuario_configurado\": [1.0, 1.0]}, \"user\": {\"intent\": \"saludar\"}}, {\"prev_action\": {\"action_name\": \"utter_saludar\"}, \"slots\": {\"usuario_configurado\": [1.0, 1.0]}, \"user\": {\"intent\": \"saludar\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_recomendacion_ejercicio\"}}]": "action_recomendar_ejercicio",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_recomendacion_ejercicio\"}}, {\"prev_action\": {\"action_name\": \"action_recomendar_ejercicio\"}, \"user\": {\"intent\": \"pedir_recomendacion_ejercicio\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}]": "utter_saludar",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}, {\"prev_action\": {\"action_name\": \"utter_saludar\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}]": "formulario_inicial",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}, {\"prev_action\": {\"action_name\": \"utter_saludar\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}, {\"active_loop\": {\"name\": \"formulario_inicial\"}, \"prev_action\": {\"action_name\": \"formulario_inicial\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"registrar_ejercicio\"}}]": "action_procesar_ejercicio",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"registrar_ejercicio\"}}, {\"prev_action\": {\"action_name\": \"action_procesar_ejercicio\"}, \"user\": {\"intent\": \"registrar_ejercicio\"}}]": "utter_ejercicio_registrado",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"registrar_ejercicio\"}}, {\"prev_action\": {\"action_name\": \"action_procesar_ejercicio\"}, \"user\": {\"intent\": \"registrar_ejercicio\"}}, {\"prev_action\": {\"action_name\": \"utter_ejercicio_registrado\"}, \"user\": {\"intent\": \"registrar_ejercicio\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"consultar_progreso\"}}]": "action_mostrar_progreso",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"consultar_progreso\"}}, {\"prev_action\": {\"action_name\": \"action_mostrar_progreso\"}, \"user\": {\"intent\": \"consultar_progreso\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_recomendacion_comida\"}}]": "action_recomendar_comida",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"pedir_recomendacion_comida\"}}, {\"prev_action\": {\"action_name\": \"action_recomendar_comida\"}, \"user\": {\"intent\": \"pedir_recomendacion_comida\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}]": "utter_despedir",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}, {\"prev_action\": {\"action_name\": \"utter_despedir\"}, \"user\": {\"intent\": \"despedir\"}}]": "action_listen",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"registrar_comida\"}}]": "action_procesar_comida",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"registrar_comida\"}}, {\"prev_action\": {\"action_name\": \"action_procesar_comida\"}, \"user\": {\"intent\": \"registrar_comida\"}}]": "utter_comida_registrada",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"registrar_comida\"}}, {\"prev_action\": {\"action_name\": \"action_procesar_comida\"}, \"user\": {\"intent\": \"registrar_comida\"}}, {\"prev_action\": {\"action_name\": \"utter_comida_registrada\"}, \"user\": {\"intent\": \"registrar_comida\"}}]": "action_listen",
+      "[{\"active_loop\": {\"name\": \"should_not_be_set\"}, \"prev_action\": {\"action_name\": \"formulario_inicial\"}}]": "utter_configuracion_completa",
+      "[{\"active_loop\": {\"name\": \"should_not_be_set\"}, \"prev_action\": {\"action_name\": \"formulario_inicial\"}}, {\"active_loop\": {\"name\": \"should_not_be_set\"}, \"prev_action\": {\"action_name\": \"utter_configuracion_completa\"}}]": "action_listen"
+    },
+    "rule_only_slots": [],
+    "rule_only_loops": [],
+    "rules_for_loop_unhappy_path": {
+      "[{\"prev_action\": {\"action_name\": \"utter_saludar\"}}, {\"active_loop\": {\"name\": \"formulario_inicial\"}, \"prev_action\": {\"action_name\": \"formulario_inicial\"}, \"slots\": {\"usuario_configurado\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}]": "do_not_predict_loop_action",
+      "[{\"prev_action\": {\"action_name\": \"utter_saludar\"}}, {\"active_loop\": {\"name\": \"formulario_inicial\"}, \"prev_action\": {\"action_name\": \"formulario_inicial\"}, \"slots\": {\"dias_sin_ejercicio\": [1.0, 0.0], \"frutas_consumidas_hoy\": [1.0, 0.0], \"minutos_ejercicio_hoy\": [1.0, 0.0], \"requested_slot\": [1.0], \"usuario_configurado\": [1.0, 0.0], \"vegetales_consumidos_hoy\": [1.0, 0.0]}, \"user\": {\"intent\": \"saludar\"}}]": "do_not_predict_loop_action"
+    },
+    "rules_not_in_stories": [
+      "predicting default action with intent restart",
+      "predicting default action with intent session_start",
+      "handling active loops and forms - formulario_inicial",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}]",
+      "predicting default action with intent back",
+      "[{\"prev_action\": {\"action_name\": \"action_listen\"}, \"user\": {\"intent\": \"despedir\"}}, {\"prev_action\": {\"action_name\": \"utter_despedir\"}, \"user\": {\"intent\": \"despedir\"}}]",
+      "handling active loops and forms - formulario_inicial - action_listen"
+    ]
+  }
+}
